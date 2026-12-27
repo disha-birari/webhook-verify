@@ -1,6 +1,6 @@
 const encoder = new TextEncoder();
 
-export type HashAlgorithm = 'SHA-256' | 'SHA-512';
+export type HashAlgorithm = 'SHA-1' | 'SHA-256' | 'SHA-512';
 export type SignatureEncoding = 'hex' | 'base64';
 
 export function toBytes(input: string | Uint8Array): Uint8Array {
@@ -113,4 +113,33 @@ export async function verifyHmacSignature(options: VerifyHmacOptions): Promise<b
 
   const expectedBytes = await computeHmacBytes(secret, payload, algorithm);
   return timingSafeEqualBytes(expectedBytes, providedBytes);
+}
+
+export interface SignHmacOptions {
+  payload: string | Uint8Array;
+  secret: string | Uint8Array;
+  algorithm?: HashAlgorithm;
+  encoding?: SignatureEncoding;
+  prefix?: string;
+}
+
+function bytesToHex(bytes: Uint8Array): string {
+  return [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = '';
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary);
+}
+
+/**
+ * Produce a webhook signature (the inverse of `verifyHmacSignature`) —
+ * for signing outgoing webhooks and for generating test fixtures without
+ * pulling in node:crypto. Round-trips with `verifyHmacSignature`.
+ */
+export async function signHmacSignature(options: SignHmacOptions): Promise<string> {
+  const { payload, secret, algorithm = 'SHA-256', encoding = 'hex', prefix = '' } = options;
+  const mac = await computeHmacBytes(secret, payload, algorithm);
+  return prefix + (encoding === 'hex' ? bytesToHex(mac) : bytesToBase64(mac));
 }
