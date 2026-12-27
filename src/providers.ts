@@ -197,3 +197,14 @@ export async function verifyPaddleWebhook(options: PaddleWebhookOptions): Promis
     algorithm: 'SHA-256', encoding: 'hex',
   });
 }
+
+/**
+ * Verify a Razorpay `x-razorpay-signature`: hex HMAC-SHA256 of the raw
+ * request body using the webhook secret from the Razorpay dashboard.
+ */
+export async function verifyRazorpayWebhook(options: BasicWebhookOptions): Promise<boolean> {
+  return verifyHmacSignature({
+    payload: options.payload, signature: options.signature, secret: options.secret,
+    algorithm: 'SHA-256', encoding: 'hex',
+  });
+}
