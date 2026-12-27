@@ -1,5 +1,5 @@
-export { computeHmacBytes, timingSafeEqualBytes, verifyHmacSignature } from './crypto.js';
-export type { HashAlgorithm, SignatureEncoding, VerifyHmacOptions } from './crypto.js';
+export { computeHmacBytes, signHmacSignature, timingSafeEqualBytes, verifyHmacSignature } from './crypto.js';
+export type { HashAlgorithm, SignHmacOptions, SignatureEncoding, VerifyHmacOptions } from './crypto.js';
 
 export {
   verifyGitHubWebhook,
