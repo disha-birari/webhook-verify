@@ -1,9 +1,10 @@
 # Examples
 
-Three small servers that verify a Stripe webhook with `verifyStripeWebhook`:
+Four small servers that verify a Stripe webhook with `verifyStripeWebhook`:
 
 - [`cloudflare-workers/`](cloudflare-workers/): a Worker, run with `wrangler dev`
 - [`deno/`](deno/): `Deno.serve`, run with `deno task start`
+- [`express/`](express/): Express with `express.raw()`, run with `npm start`
 - [`node-http/`](node-http/): Node.js with only `node:http`, run with `npm start`
 
 All answer `200` to a correctly signed request and `400` to anything else.
