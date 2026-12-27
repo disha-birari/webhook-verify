@@ -1,11 +1,12 @@
 # Examples
 
-Four small servers that verify a Stripe webhook with `verifyStripeWebhook`:
+Five small servers that verify webhooks:
 
-- [`cloudflare-workers/`](cloudflare-workers/): a Worker, run with `wrangler dev`
-- [`deno/`](deno/): `Deno.serve`, run with `deno task start`
-- [`express/`](express/): Express with `express.raw()`, run with `npm start`
-- [`node-http/`](node-http/): Node.js with only `node:http`, run with `npm start`
+- [`cloudflare-workers/`](cloudflare-workers/): a Worker verifying Stripe webhooks, run with `wrangler dev`
+- [`deno/`](deno/): `Deno.serve` verifying Stripe webhooks, run with `deno task start`
+- [`express/`](express/): Express with `express.raw()` verifying Stripe webhooks, run with `npm start`
+- [`fastify/`](fastify/): Fastify with a raw-body parser verifying GitHub webhooks (`X-Hub-Signature-256`), run with `npm start`
+- [`node-http/`](node-http/): Node.js with only `node:http` verifying Stripe webhooks, run with `npm start`
 
 All answer `200` to a correctly signed request and `400` to anything else.
 
