@@ -1,6 +1,6 @@
 const encoder = new TextEncoder();
 
-export type HashAlgorithm = 'SHA-256' | 'SHA-512';
+export type HashAlgorithm = 'SHA-1' | 'SHA-256' | 'SHA-512';
 export type SignatureEncoding = 'hex' | 'base64';
 
 export function toBytes(input: string | Uint8Array): Uint8Array {

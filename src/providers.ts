@@ -138,3 +138,30 @@ export async function verifySlackWebhook(options: SlackWebhookOptions): Promise<
     prefix: 'v0=',
   });
 }
+
+export interface TwilioWebhookOptions {
+  /** Full webhook URL exactly as Twilio requested it (including query string). */
+  url: string;
+  /** Form parameters of the request body. */
+  params?: Record<string, string> | Array<[string, string]>;
+  signature: string | null | undefined;
+  /** Twilio auth token. */
+  secret: string;
+}
+
+/**
+ * Verify a Twilio `X-Twilio-Signature`: base64 HMAC-SHA1 over the URL
+ * followed by each POST parameter name+value in alphabetical order.
+ * For GET webhooks pass no params (the query string is part of `url`).
+ */
+export async function verifyTwilioWebhook(options: TwilioWebhookOptions): Promise<boolean> {
+  const { url, params = {}, signature, secret } = options;
+  if (!signature || typeof signature !== 'string' || !url) return false;
+  const pairs: Array<[string, string]> = Array.isArray(params)
+    ? [...params] : Object.entries(params);
+  pairs.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const data = url + pairs.map(([k, v]) => `${k}${v}`).join('');
+  return verifyHmacSignature({
+    payload: data, signature, secret, algorithm: 'SHA-1', encoding: 'base64',
+  });
+}
