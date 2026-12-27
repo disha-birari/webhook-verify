@@ -1,0 +1,12 @@
+{
+  "name": "webhook-verify-express-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@mohmad-dev/webhook-verify": "^1.0.0",
+    "express": "^5.1.0"
+  }
+}
