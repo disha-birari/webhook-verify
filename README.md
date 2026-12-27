@@ -3,7 +3,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/mohmad-dev/webhook-verify/ci.yml?branch=main&label=tests&style=flat-square)](https://github.com/mohmad-dev/webhook-verify/actions)
 [![License](https://img.shields.io/github/license/mohmad-dev/webhook-verify?style=flat-square)](LICENSE)
 
-Zero-dependency **Web Crypto API** webhook signature verifier for **Stripe**, **GitHub**, **Shopify**, **Slack**, **Lemon Squeezy**, and custom HMAC webhooks — runs identically on **Node.js 18+**, **Next.js Edge**, **Cloudflare Workers**, and **Deno**.
+Zero-dependency **Web Crypto API** webhook signature verifier for **Stripe**, **GitHub**, **Shopify**, **Slack**, **Lemon Squeezy**, **Twilio**, **Paddle**, **Razorpay**, **Meta**, **Linear**, and custom HMAC webhooks — runs identically on **Node.js 18+**, **Next.js Edge**, **Cloudflare Workers**, and **Deno**.
 
 ## Installation
 
@@ -43,6 +43,11 @@ Runnable examples for **Cloudflare Workers**, **Deno**, and plain **Node.js** (`
 - `verifyShopifyWebhook` (`X-Shopify-Hmac-Sha256`)
 - `verifySlackWebhook` (`X-Slack-Signature` + replay tolerance)
 - `verifyLemonSqueezyWebhook` (`X-Signature`)
+- `verifyTwilioWebhook` (`X-Twilio-Signature` — base64 HMAC-SHA1 over URL + sorted params)
+- `verifyPaddleWebhook` (`Paddle-Signature` + replay tolerance)
+- `verifyRazorpayWebhook` (`x-razorpay-signature`)
+- `verifyMetaWebhook` (`X-Hub-Signature-256` — Facebook / Instagram / WhatsApp)
+- `verifyLinearWebhook` (`linear-signature`)
 - `verifyHmacSignature` (custom SHA-256 / SHA-512 hex or base64)
 
 ## Scripts
