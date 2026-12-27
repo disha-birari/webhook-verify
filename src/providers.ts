@@ -220,3 +220,14 @@ export async function verifyMetaWebhook(options: BasicWebhookOptions): Promise<b
     algorithm: 'SHA-256', encoding: 'hex', prefix: 'sha256=',
   });
 }
+
+/**
+ * Verify a Linear `linear-signature` header: hex HMAC-SHA256 of the raw
+ * request body using the webhook signing secret.
+ */
+export async function verifyLinearWebhook(options: BasicWebhookOptions): Promise<boolean> {
+  return verifyHmacSignature({
+    payload: options.payload, signature: options.signature, secret: options.secret,
+    algorithm: 'SHA-256', encoding: 'hex',
+  });
+}
