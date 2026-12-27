@@ -17,3 +17,5 @@ export { verifyPaddleWebhook } from './providers.js';
 export type { PaddleWebhookOptions } from './providers.js';
 
 export { verifyRazorpayWebhook } from './providers.js';
+
+export { verifyMetaWebhook } from './providers.js';

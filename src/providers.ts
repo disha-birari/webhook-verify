@@ -208,3 +208,15 @@ export async function verifyRazorpayWebhook(options: BasicWebhookOptions): Promi
     algorithm: 'SHA-256', encoding: 'hex',
   });
 }
+
+/**
+ * Verify a Meta (Facebook / Instagram / WhatsApp Cloud API)
+ * `X-Hub-Signature-256` header: `sha256=<hex HMAC-SHA256 of raw body>`
+ * keyed with the app secret.
+ */
+export async function verifyMetaWebhook(options: BasicWebhookOptions): Promise<boolean> {
+  return verifyHmacSignature({
+    payload: options.payload, signature: options.signature, secret: options.secret,
+    algorithm: 'SHA-256', encoding: 'hex', prefix: 'sha256=',
+  });
+}
