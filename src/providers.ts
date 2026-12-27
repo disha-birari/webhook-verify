@@ -165,3 +165,35 @@ export async function verifyTwilioWebhook(options: TwilioWebhookOptions): Promis
     payload: data, signature, secret, algorithm: 'SHA-1', encoding: 'base64',
   });
 }
+
+export interface PaddleWebhookOptions extends BasicWebhookOptions {
+  toleranceSeconds?: number;
+  nowSeconds?: number;
+}
+
+/**
+ * Verify a Paddle Billing `Paddle-Signature` header (`ts=<unix>;h1=<hex>`):
+ * HMAC-SHA256 over `<ts>:<raw payload>`. Timestamps outside the tolerance
+ * window (default 300s, 0 disables) are rejected to stop replays.
+ */
+export async function verifyPaddleWebhook(options: PaddleWebhookOptions): Promise<boolean> {
+  const { payload, signature, secret, toleranceSeconds = 300,
+    nowSeconds = Math.floor(Date.now() / 1000) } = options;
+  if (!signature || typeof signature !== 'string') return false;
+  let ts: string | null = null; let h1: string | null = null;
+  for (const part of signature.split(';')) {
+    const eq = part.indexOf('=');
+    if (eq === -1) continue;
+    const key = part.slice(0, eq).trim(); const val = part.slice(eq + 1).trim();
+    if (key === 'ts') ts = val; else if (key === 'h1') h1 = val;
+  }
+  if (!ts || !h1) return false;
+  const tsNum = Number.parseInt(ts, 10);
+  if (Number.isNaN(tsNum)) return false;
+  if (toleranceSeconds > 0 && Math.abs(nowSeconds - tsNum) > toleranceSeconds) return false;
+  const rawText = typeof payload === 'string' ? payload : new TextDecoder().decode(payload);
+  return verifyHmacSignature({
+    payload: `${ts}:${rawText}`, signature: h1, secret,
+    algorithm: 'SHA-256', encoding: 'hex',
+  });
+}

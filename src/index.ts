@@ -12,3 +12,6 @@ export type { BasicWebhookOptions, SlackWebhookOptions, StripeWebhookOptions } f
 
 export { verifyTwilioWebhook } from './providers.js';
 export type { TwilioWebhookOptions } from './providers.js';
+
+export { verifyPaddleWebhook } from './providers.js';
+export type { PaddleWebhookOptions } from './providers.js';
