@@ -1,7 +1,7 @@
 {
   "name": "@mohmad-dev/webhook-verify",
   "version": "1.1.0",
-  "description": "Zero-dependency Web Crypto webhook signature verification for Stripe, GitHub, Shopify, Slack, and Lemon Squeezy (Node 18+, Cloudflare Workers, Vercel Edge, Deno).",
+  "description": "Zero-dependency Web Crypto webhook signature verification for Stripe, GitHub, Shopify, Slack, Twilio, Paddle, Razorpay, Meta/WhatsApp, Linear and Lemon Squeezy (Node 18+, Next.js Edge, Cloudflare Workers, Deno).",
   "keywords": [
     "webhooks",
     "security",
@@ -13,7 +13,19 @@
     "lemonsqueezy",
     "edge",
     "nextjs",
-    "typescript"
+    "typescript",
+    "webhook",
+    "webhook-signature",
+    "signature-verification",
+    "twilio",
+    "paddle",
+    "razorpay",
+    "meta",
+    "whatsapp",
+    "linear",
+    "cloudflare-workers",
+    "deno",
+    "zero-dependency"
   ],
   "homepage": "https://github.com/mohmad-dev/webhook-verify",
   "repository": {
