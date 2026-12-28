@@ -34,6 +34,54 @@ export async function POST(req: Request) {
 }
 ```
 
+### Shopify
+
+```ts
+import { verifyShopifyWebhook } from '@mohmad-dev/webhook-verify';
+
+export async function POST(req: Request) {
+  const payload = await req.text();
+  const signature = req.headers.get('X-Shopify-Hmac-Sha256');
+
+  const valid = await verifyShopifyWebhook({
+    payload,
+    signature,
+    secret: process.env.SHOPIFY_WEBHOOK_SECRET!,
+  });
+
+  if (!valid) {
+    return new Response('Invalid signature', { status: 400 });
+  }
+
+  const event = JSON.parse(payload);
+  return Response.json({ received: true, topic: req.headers.get('X-Shopify-Topic'), id: event.id });
+}
+```
+
+### Lemon Squeezy
+
+```ts
+import { verifyLemonSqueezyWebhook } from '@mohmad-dev/webhook-verify';
+
+export async function POST(req: Request) {
+  const payload = await req.text();
+  const signature = req.headers.get('X-Signature');
+
+  const valid = await verifyLemonSqueezyWebhook({
+    payload,
+    signature,
+    secret: process.env.LEMON_SQUEEZY_WEBHOOK_SECRET!,
+  });
+
+  if (!valid) {
+    return new Response('Invalid signature', { status: 400 });
+  }
+
+  const event = JSON.parse(payload);
+  return Response.json({ received: true, event: event.meta?.event_name });
+}
+```
+
 Runnable examples for **Cloudflare Workers**, **Deno**, and plain **Node.js** (`node:http`) are in [`examples/`](examples/). Whatever the runtime: verify the **raw** request body, never JSON that was parsed and serialized again, and never hard-code the signing secret.
 
 ## Supported Verifiers
