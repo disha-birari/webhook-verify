@@ -17,9 +17,11 @@ Node 18+ is required. The library has zero runtime dependencies and uses Web Cry
 
 ## Good first contributions
 
-- Runnable examples for Cloudflare Workers and Deno (see issue #1).
+- Runnable examples for more frameworks (Fastify and Hono are tracked in issues #11 and #6; Express, Cloudflare Workers, Deno, and plain Node examples already live in `examples/`).
 - Support for another provider's signature scheme, with tests using that provider's documented test vectors.
 - Docs fixes and clearer error messages.
+
+Issues labeled [`good first issue`](https://github.com/mohmad-dev/webhook-verify/labels/good%20first%20issue) are scoped and include acceptance criteria — comment to claim one before starting.
 
 ## Pull requests
 
